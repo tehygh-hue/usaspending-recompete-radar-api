@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: usaspending-recompete-radar-api
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      # Set this in the Render dashboard after creating the service, then paste the
+      # same value into RapidAPI's "Secret Headers" (X-RapidAPI-Proxy-Secret).
+      # Leaving it unset disables the gateway check.
+      - key: RAPIDAPI_PROXY_SECRET
+        sync: false
+      # Window slice cache (seconds): /v1/recompetes, /v1/agency-pipeline and
+      # /v1/incumbent-exposure on the same window share one upstream scan.
+      - key: SLICE_CACHE_TTL_SECONDS
+        value: "3600"
+      # USAspending award-search page cache (seconds).
+      - key: PAGE_CACHE_TTL_SECONDS
+        value: "3600"
+      # Parallel upstream requests per scan. Keep modest: USAspending's edge answers
+      # HTTP 403 to large bursts (the client backs off and retries automatically).
+      - key: UPSTREAM_CONCURRENCY
+        value: "4"
+      # Safety cap on window pages fetched per scan (100 rows per page).
+      - key: MAX_WINDOW_PAGES
+        value: "60"

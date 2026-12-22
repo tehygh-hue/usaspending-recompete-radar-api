@@ -1,0 +1,618 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "USAspending Federal Contract Recompete Radar API",
+    "description": "\n**Find the US federal contracts that are about to expire inside a recompete window — and get a 0–100 score plus the next sales action for each one.**\n\nUSAspending Federal Contract Recompete Radar API reads the official, keyless **USAspending.gov API v2**\naward search (contracts only: award type codes A/B/C/D) and turns it into a GovCon / B2B sales lead feed:\nwhich contracts expire in **30–180 days** (configurable), who the incumbent is, what the awarding agency\nand NAICS/PSC are, how large the contract is, and what your capture team (or an AI agent) should do first.\n\n### What you get\n\n- **`recompete_score` (0–100)** — an auditable, deterministic score per contract:\n  `value_points (0–40) + timing_points (0–30) + term_points (0–15) + award_type_points (0–15)`\n  - `value_points` = `40 × clamp(log10(award_amount / $1M) / 3, 0, 1)` → $1M = 0, $30M ≈ 19.7, $100M ≈ 26.7, $1B = 40\n  - `timing_points` = proximity to the 60–120 day recompete sweet spot (30 inside 60–120 days, 10 at ≤30 days, 12→5 over 180–365 days)\n  - `term_points` = `15 × clamp(term_days / 1826, 0, 1)` (a 5-year period of performance = 15)\n  - `award_type_points` = DEFINITIVE CONTRACT 15 · DELIVERY ORDER 11 · BPA CALL 8 · PURCHASE ORDER 5 · other 7\n- **`days_until_expiration`** and **`end_date`** — current period-of-performance end date and the days left.\n- **`priority`** with an immediate action recommendation + concrete `steps[]`:\n  `ENGAGE_NOW` (score ≥ 80) → `TRACK` (65–79.9) → `PIPELINE` (< 65).\n- **`incumbent`**, **`awarding_agency`** / **`awarding_sub_agency`**, **`naics`**, **`psc`**, **`award_amount`**,\n  **`contract_award_type`**, `description` and a **`links.usaspending`** deep link to the award.\n- **`score_breakdown`** — every component and input so the score can be audited and re-weighted by clients.\n\n### Endpoints\n\n| Method | Path | operationId (MCP tool name) | Purpose |\n| --- | --- | --- | --- |\n| GET | `/health` | `health_check` | Liveness probe |\n| GET | `/` | `service_index` | Service metadata + endpoint list |\n| POST | `/v1/recompetes` | `recompete_radar` | Ranked recompete leads expiring in the window (filter by agency / NAICS / min amount) |\n| POST | `/v1/agency-pipeline` | `agency_recompete_pipeline` | Expiring contract value grouped by awarding agency (toptier) or sub-agency (subtier) |\n| POST | `/v1/incumbent-exposure` | `incumbent_recompete_exposure` | Incumbents ranked by the contract value they have expiring inside the window |\n\n### How the window scan works (honest limits)\n\nUSAspending's award search cannot filter by period-of-performance end date — it can only **sort** by\n`End Date`. The radar therefore sizes a filter universe with the award-count endpoint (contracts with\n`award_amount >= min_award_amount`, default **$30,000,000** → ~42,600 contracts), parallel-probes the\npages sorted by `End Date` ascending to find where the window starts, and then fetches pages until the\nwindow ends. Because the USAspending page-based pagination cap is **50,000 results**, a filter universe\nabove that cap is rejected with HTTP 422 — raise `min_award_amount` or narrow with `awarding_agency` /\n`naics_codes`.\n\nThe fetched window slice is cached in-process (default 1 h) and shared by the three endpoints, so the\nfirst call on a new window is slower (it scans USAspending) and repeat calls are instant.\n`scan.truncated` is `true` when the opt-in `MAX_WINDOW_PAGES` safety cap was hit.\n\n### Sources\n\nUSAspending.gov API v2 — `spending_by_award`, `spending_by_award_count` and `references/toptier_agencies`.\nPublic, keyless, no login. Stateless: nothing is stored between calls beyond an in-process TTL cache.\n",
+    "contact": {
+      "name": "USAspending Federal Contract Recompete Radar API"
+    },
+    "license": {
+      "name": "Commercial API - RapidAPI / API.market listing"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Current host (RapidAPI / API.market gateway or direct deployment)"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Service index",
+        "description": "Service metadata, version, endpoint list and usage notes.",
+        "operationId": "service_index",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Service Index"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health check",
+        "description": "Liveness probe. Returns status, service name, version and the live source list.",
+        "operationId": "health_check",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Check"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/recompetes": {
+      "post": {
+        "tags": [
+          "recompete"
+        ],
+        "summary": "Ranked recompete leads expiring inside the window",
+        "description": "Scan USAspending contracts (award type codes A/B/C/D) whose period-of-performance end date falls inside `[today + window_start_days, today + window_end_days]` (default 30–180 days) and return the top `limit` contracts ranked by `recompete_score` (0–100) or by soonest expiration / largest amount. Each lead carries `days_until_expiration`, `incumbent`, `awarding_agency`, `awarding_sub_agency`, `naics`, `psc`, `award_amount`, `contract_award_type`, `priority` (ENGAGE_NOW / TRACK / PIPELINE), `recommended_action` with steps, `score_breakdown`, a USAspending deep link, plus a window `summary` and `scan` telemetry. Optional filters: `awarding_agency`, `naics_codes`, `min_award_amount` (default $30M — the USAspending filter universe must stay under the 50,000-result pagination cap).",
+        "operationId": "recompete_radar",
+        "parameters": [
+          {
+            "name": "X-RapidAPI-Proxy-Secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rapidapi-Proxy-Secret"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecompetesRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Window summary, ranked recompete leads with recompete_score, priority, recommended_action and score_breakdown, plus scan telemetry and the scoring model.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Recompete Radar"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/agency-pipeline": {
+      "post": {
+        "tags": [
+          "recompete"
+        ],
+        "summary": "Expiring contract value grouped by awarding agency or sub-agency",
+        "description": "Group the contracts expiring inside the window by awarding agency (`group_by='toptier'`, e.g. Department of Defense) or awarding sub-agency (`group_by='subtier'`, e.g. Department of the Navy) and rank the groups by total expiring value. Each group carries `expiring_contracts`, `total_expiring_value`, `share_of_window_value`, `avg_recompete_score`, `max_recompete_score`, `by_priority` counts and (optionally) the top 3 contracts. Use it to see which agency budgets are up for recompete first.",
+        "operationId": "agency_recompete_pipeline",
+        "parameters": [
+          {
+            "name": "X-RapidAPI-Proxy-Secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rapidapi-Proxy-Secret"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgencyPipelineRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Agency (or sub-agency) pipeline ranked by expiring contract value, with priority counts and top contracts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Agency Recompete Pipeline"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/incumbent-exposure": {
+      "post": {
+        "tags": [
+          "recompete"
+        ],
+        "summary": "Incumbents ranked by contract value expiring inside the window",
+        "description": "Group the contracts expiring inside the window by incumbent (USAspending recipient name) and rank incumbents by `exposure_value` — the total award value they hold that is up for recompete inside the window. Each incumbent carries `expiring_contracts`, `exposure_value`, `share_of_window_value`, `exposure_band` (CRITICAL >= $1B, HIGH >= $250M, MEDIUM >= $50M, LOW), `avg_recompete_score`, `max_recompete_score`, `by_priority` counts, `top_agencies` and (optionally) the top 3 contracts. Optional filters: `recipient_contains`, `min_exposure_amount`.",
+        "operationId": "incumbent_recompete_exposure",
+        "parameters": [
+          {
+            "name": "X-RapidAPI-Proxy-Secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rapidapi-Proxy-Secret"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncumbentExposureRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Incumbents ranked by expiring (exposure) value, with exposure band, priority counts and top contracts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Incumbent Recompete Exposure"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AgencyPipelineRequest": {
+        "properties": {
+          "window_start_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Window Start Days",
+            "description": "Start of the expiration window, in days from today (UTC). Default 30.",
+            "default": 30
+          },
+          "window_end_days": {
+            "type": "integer",
+            "maximum": 730.0,
+            "minimum": 1.0,
+            "title": "Window End Days",
+            "description": "End of the expiration window, in days from today (UTC). Default 180. Must be > window_start_days.",
+            "default": 180
+          },
+          "min_award_amount": {
+            "type": "number",
+            "maximum": 1000000000000.0,
+            "minimum": 1000000.0,
+            "title": "Min Award Amount",
+            "description": "Lower bound of the USAspending award-amount filter (USD). Default 30,000,000 keeps the filter universe under the USAspending 50,000-result pagination cap (~42,600 contracts). Lower it only together with awarding_agency / naics_codes filters that keep the universe under the cap.",
+            "default": 30000000.0
+          },
+          "awarding_agency": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Awarding Agency",
+            "description": "Optional USAspending toptier awarding agency: canonical name (e.g. 'Department of Defense'), abbreviation (e.g. 'DOD') or slug. Case-insensitive."
+          },
+          "naics_codes": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Naics Codes",
+            "description": "Optional NAICS codes (2–6 digits, up to 10) to narrow the scan, e.g. ['541512', '541330']."
+          },
+          "group_by": {
+            "type": "string",
+            "enum": [
+              "toptier",
+              "subtier"
+            ],
+            "title": "Group By",
+            "description": "'toptier' groups by awarding agency (e.g. Department of Defense); 'subtier' groups by awarding sub-agency (e.g. Department of the Navy).",
+            "default": "toptier"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "description": "Number of agency groups to return (1–100), ranked by expiring value.",
+            "default": 15
+          },
+          "include_top_contracts": {
+            "type": "boolean",
+            "title": "Include Top Contracts",
+            "description": "Include the top 3 contracts per agency group.",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "AgencyPipelineRequest",
+        "description": "POST /v1/agency-pipeline — expiring value grouped by awarding agency or sub-agency.",
+        "example": {
+          "group_by": "toptier",
+          "include_top_contracts": true,
+          "limit": 10,
+          "min_award_amount": 30000000,
+          "window_end_days": 180,
+          "window_start_days": 30
+        }
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IncumbentExposureRequest": {
+        "properties": {
+          "window_start_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Window Start Days",
+            "description": "Start of the expiration window, in days from today (UTC). Default 30.",
+            "default": 30
+          },
+          "window_end_days": {
+            "type": "integer",
+            "maximum": 730.0,
+            "minimum": 1.0,
+            "title": "Window End Days",
+            "description": "End of the expiration window, in days from today (UTC). Default 180. Must be > window_start_days.",
+            "default": 180
+          },
+          "min_award_amount": {
+            "type": "number",
+            "maximum": 1000000000000.0,
+            "minimum": 1000000.0,
+            "title": "Min Award Amount",
+            "description": "Lower bound of the USAspending award-amount filter (USD). Default 30,000,000 keeps the filter universe under the USAspending 50,000-result pagination cap (~42,600 contracts). Lower it only together with awarding_agency / naics_codes filters that keep the universe under the cap.",
+            "default": 30000000.0
+          },
+          "awarding_agency": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Awarding Agency",
+            "description": "Optional USAspending toptier awarding agency: canonical name (e.g. 'Department of Defense'), abbreviation (e.g. 'DOD') or slug. Case-insensitive."
+          },
+          "naics_codes": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Naics Codes",
+            "description": "Optional NAICS codes (2–6 digits, up to 10) to narrow the scan, e.g. ['541512', '541330']."
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "description": "Number of incumbents to return (1–100), ranked by exposure value.",
+            "default": 15
+          },
+          "min_exposure_amount": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Exposure Amount",
+            "description": "Optional floor on total expiring value per incumbent (USD)."
+          },
+          "recipient_contains": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recipient Contains",
+            "description": "Optional case-insensitive substring filter on the incumbent (recipient) name."
+          },
+          "include_top_contracts": {
+            "type": "boolean",
+            "title": "Include Top Contracts",
+            "description": "Include the top 3 contracts per incumbent.",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "IncumbentExposureRequest",
+        "description": "POST /v1/incumbent-exposure — incumbents ranked by contract value expiring inside the window.",
+        "example": {
+          "include_top_contracts": true,
+          "limit": 10,
+          "min_award_amount": 30000000,
+          "min_exposure_amount": 100000000,
+          "window_end_days": 180,
+          "window_start_days": 30
+        }
+      },
+      "RecompetesRequest": {
+        "properties": {
+          "window_start_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Window Start Days",
+            "description": "Start of the expiration window, in days from today (UTC). Default 30.",
+            "default": 30
+          },
+          "window_end_days": {
+            "type": "integer",
+            "maximum": 730.0,
+            "minimum": 1.0,
+            "title": "Window End Days",
+            "description": "End of the expiration window, in days from today (UTC). Default 180. Must be > window_start_days.",
+            "default": 180
+          },
+          "min_award_amount": {
+            "type": "number",
+            "maximum": 1000000000000.0,
+            "minimum": 1000000.0,
+            "title": "Min Award Amount",
+            "description": "Lower bound of the USAspending award-amount filter (USD). Default 30,000,000 keeps the filter universe under the USAspending 50,000-result pagination cap (~42,600 contracts). Lower it only together with awarding_agency / naics_codes filters that keep the universe under the cap.",
+            "default": 30000000.0
+          },
+          "awarding_agency": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Awarding Agency",
+            "description": "Optional USAspending toptier awarding agency: canonical name (e.g. 'Department of Defense'), abbreviation (e.g. 'DOD') or slug. Case-insensitive."
+          },
+          "naics_codes": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Naics Codes",
+            "description": "Optional NAICS codes (2–6 digits, up to 10) to narrow the scan, e.g. ['541512', '541330']."
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "description": "Number of ranked contracts to return (1–100).",
+            "default": 25
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "recompete_score",
+              "days_until_expiration",
+              "award_amount"
+            ],
+            "title": "Sort By",
+            "description": "Sort order: recompete_score (default), days_until_expiration (soonest first) or award_amount (largest first).",
+            "default": "recompete_score"
+          },
+          "include_breakdown": {
+            "type": "boolean",
+            "title": "Include Breakdown",
+            "description": "Include the per-contract score_breakdown in the response.",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "RecompetesRequest",
+        "description": "POST /v1/recompetes — ranked recompete leads expiring inside the window.",
+        "example": {
+          "awarding_agency": "Department of Defense",
+          "include_breakdown": true,
+          "limit": 10,
+          "min_award_amount": 30000000,
+          "naics_codes": [
+            "541512",
+            "541330"
+          ],
+          "sort_by": "recompete_score",
+          "window_end_days": 180,
+          "window_start_days": 30
+        }
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "health",
+      "description": "Liveness and service info"
+    },
+    {
+      "name": "recompete",
+      "description": "Recompete window scanning, agency pipeline and incumbent exposure"
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+[
+ {
+  "internal_id": 143105457,
+  "Award ID": "N0001923C0037",
+  "Recipient Name": "RAYTHEON COMPANY",
+  "Start Date": "2023-04-01",
+  "End Date": "2027-01-22",
+  "Award Amount": 670756003.81,
+  "Awarding Agency": "Department of Defense",
+  "Awarding Sub Agency": "Department of the Navy",
+  "Description": "NGJ-MB LRIP III",
+  "generated_internal_id": "CONT_AWD_N0001923C0037_9700_-NONE-_-NONE-",
+  "NAICS": {
+   "code": "334511",
+   "description": "SEARCH, DETECTION, NAVIGATION, GUIDANCE, AERONAUTICAL, AND NAUTICAL SYSTEM AND INSTRUMENT MANUFACTURING"
+  },
+  "PSC": {
+   "code": "5841",
+   "description": "RADAR EQUIPMENT, AIRBORNE"
+  },
+  "Contract Award Type": "DEFINITIVE CONTRACT",
+  "naics_code": "334511",
+  "psc_code": "5841",
+  "agency_slug": "department-of-defense",
+  "awarding_agency_id": 1173
+ },
+ {
+  "internal_id": 132160222,
+  "Award ID": "FA868221C0001",
+  "Recipient Name": "LOCKHEED MARTIN CORPORATION",
+  "Start Date": "2021-02-22",
+  "End Date": "2027-01-28",
+  "Award Amount": 1114490573.13,
+  "Awarding Agency": "Department of Defense",
+  "Awarding Sub Agency": "Department of the Air Force",
+  "Description": "JOINT AIR TO SURFACE STANDOFF MISSILE LOT 19",
+  "generated_internal_id": "CONT_AWD_FA868221C0001_9700_-NONE-_-NONE-",
+  "NAICS": {
+   "code": "336414",
+   "description": "GUIDED MISSILE AND SPACE VEHICLE MANUFACTURING"
+  },
+  "PSC": {
+   "code": "1425",
+   "description": "GUIDED MISSILE SYSTEMS, COMPLETE"
+  },
+  "Contract Award Type": "DEFINITIVE CONTRACT",
+  "naics_code": "336414",
+  "psc_code": "1425",
+  "agency_slug": "department-of-defense",
+  "awarding_agency_id": 1173
+ },
+ {
+  "internal_id": 124762216,
+  "Award ID": "70RTAC26FR0000005",
+  "Recipient Name": "NEXTECH SOLUTIONS LLC",
+  "Start Date": "2026-01-22",
+  "End Date": "2027-01-21",
+  "Award Amount": 30504000.0,
+  "Awarding Agency": "Department of Homeland Security",
+  "Awarding Sub Agency": "Office of Procurement Operations",
+  "Description": "THE PURPOSE OF THIS ORDER IS TO PROCURE WRAITHWATCH ENTERPRISE SECURITY SOFTWARE.",
+  "generated_internal_id": "CONT_AWD_70RTAC26FR0000005_7001_NNG15SD03B_8000",
+  "NAICS": {
+   "code": "541519",
+   "description": "OTHER COMPUTER RELATED SERVICES"
+  },
+  "PSC": {
+   "code": "DA10",
+   "description": "IT AND TELECOM - BUSINESS APPLICATION/APPLICATION DEVELOPMENT SOFTWARE AS A SERVICE"
+  },
+  "Contract Award Type": "DELIVERY ORDER",
+  "naics_code": "541519",
+  "psc_code": "DA10",
+  "agency_slug": "department-of-homeland-security",
+  "awarding_agency_id": 766
+ },
+ {
+  "internal_id": 131647305,
+  "Award ID": "FA460023F0011",
+  "Recipient Name": "APOGEE ENGINEERING, LLC",
+  "Start Date": "2023-01-22",
+  "End Date": "2027-01-21",
+  "Award Amount": 39203228.04,
+  "Awarding Agency": "Department of Defense",
+  "Awarding Sub Agency": "Department of the Air Force",
+  "Description": "USAMS FOPR 23-005 SYSTEM ENGINEERING AND INTEGRATION (SE&I) SUPPORT USSTRATCOM/NEC",
+  "generated_internal_id": "CONT_AWD_FA460023F0011_9700_47QRAD19D3001_4732",
+  "NAICS": {
+   "code": "541330",
+   "description": "ENGINEERING SERVICES"
+  },
+  "PSC": {
+   "code": "R425",
+   "description": "SUPPORT- PROFESSIONAL: ENGINEERING/TECHNICAL"
+  },
+  "Contract Award Type": "DELIVERY ORDER",
+  "naics_code": "541330",
+  "psc_code": "R425",
+  "agency_slug": "department-of-defense",
+  "awarding_agency_id": 1173
+ },
+ {
+  "internal_id": 125570319,
+  "Award ID": "89233125FNA000176",
+  "Recipient Name": "ACCENTURE FEDERAL SERVICES LLC",
+  "Start Date": "2025-01-23",
+  "End Date": "2027-01-22",
+  "Award Amount": 95153756.65,
+  "Awarding Agency": "Department of Energy",
+  "Awarding Sub Agency": "Department of Energy",
+  "Description": "THE NNSA OCIO IS IN NEED OF IT OPERATIONS TO INCLUDE: SERVICE OPERATIONS AND MANAGEMENT SERVICES, PATCH MANAGEMENT, HOSTING AND CLOUD SERVICES, CYBERSECURITY SUPPORT SERVICES, UNIFIED COMMUNICATIONS AND MESSAGING SERVICES (UCMS) AND SOFTWARE DEVELOPM",
+  "generated_internal_id": "CONT_AWD_89233125FNA000176_8900_89303019AIM000005_8900",
+  "NAICS": {
+   "code": "541512",
+   "description": "COMPUTER SYSTEMS DESIGN SERVICES"
+  },
+  "PSC": {
+   "code": "DA01",
+   "description": "IT AND TELECOM - BUSINESS APPLICATION/APPLICATION DEVELOPMENT SUPPORT SERVICES (LABOR)"
+  },
+  "Contract Award Type": "BPA CALL",
+  "naics_code": "541512",
+  "psc_code": "DA01",
+  "agency_slug": "department-of-energy",
+  "awarding_agency_id": 930
+ },
+ {
+  "internal_id": 140055217,
+  "Award ID": "HC102117PA058",
+  "Recipient Name": "VERIZON DEUTSCHLAND GMBH",
+  "Start Date": "2017-10-04",
+  "End Date": "2027-03-31",
+  "Award Amount": 86608930.67,
+  "Awarding Agency": "Department of Defense",
+  "Awarding Sub Agency": "Defense Information Systems Agency",
+  "Description": "IGF::OT::IGF VZDG000024EBM",
+  "generated_internal_id": "CONT_AWD_HC102117PA058_9700_-NONE-_-NONE-",
+  "NAICS": {
+   "code": "517110",
+   "description": "WIRED TELECOMMUNICATIONS CARRIERS"
+  },
+  "PSC": {
+   "code": "D304",
+   "description": "IT AND TELECOM- TELECOMMUNICATIONS AND TRANSMISSION"
+  },
+  "Contract Award Type": "PURCHASE ORDER",
+  "naics_code": "517110",
+  "psc_code": "D304",
+  "agency_slug": "department-of-defense",
+  "awarding_agency_id": 1173
+ },
+ {
+  "internal_id": 109627297,
+  "Award ID": "1305M324F0011",
+  "Recipient Name": "SPATIAL FRONT INC",
+  "Start Date": "2024-06-12",
+  "End Date": "2027-06-11",
+  "Award Amount": 36787154.08,
+  "Awarding Agency": "Department of Commerce",
+  "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+  "Description": "SUPPORT FOR OPERATIONS AND MAINTENANCE (O&M) BY PERFORMING INSTALLATIONS, UPGRADES, TESTING, CODING, MAINTENANCE, MONITORING, TROUBLESHOOTING, RECOVERY, AND DECOMMISSIONING FOR SYSTEMS, COMPUTE, USER EQUIPMENT, SOFTWARE, APPLICATIONS, AND APPLIAN",
+  "generated_internal_id": "CONT_AWD_1305M324F0011_1330_47QTCB21D0044_4732",
+  "NAICS": {
+   "code": "541512",
+   "description": "COMPUTER SYSTEMS DESIGN SERVICES"
+  },
+  "PSC": {
+   "code": "DG01",
+   "description": "IT AND TELECOM - NETWORK SUPPORT SERVICES (LABOR)"
+  },
+  "Contract Award Type": "DELIVERY ORDER",
+  "naics_code": "541512",
+  "psc_code": "DG01",
+  "agency_slug": "department-of-commerce",
+  "awarding_agency_id": 183
+ },
+ {
+  "internal_id": 131791346,
+  "Award ID": "FA489019FA022",
+  "Recipient Name": "GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC.",
+  "Start Date": "2019-03-11",
+  "End Date": "2027-01-31",
+  "Award Amount": 126643489.87,
+  "Awarding Agency": "Department of Defense",
+  "Awarding Sub Agency": "Department of the Air Force",
+  "Description": "PROVIDE PERSONNEL WHO SHALL PERFORM DUTIES SUPPORTING THE DISTRIBUTED COMMON GROUND SYSTEM (DCGS) NETWORK WEAPON SYSTEM AND ALL SUPPORTING ACTIVITIES, SUCH AS THE DEVELOPMENT, INTEGRATION, MAINTENANCE, ADMINISTRATION, MANAGEMENT, DOCUMENTATION, ASSESSMENT, DISPOSAL AND TROUBLESHOOTING OF 480 ISRW INFORMATION TECHNOLOGY ASSETS FROM THE NETWORK AND ENTERPRISE LEVEL. IN DOING SO, THE CONTRACTOR SHALL ENSURE PROPER INTEGRATION AND SECURITY PRACTICES ARE ENFORCED TO PROTECT THE INTEGRITY OF THESE ASSETS AGAINST UNAUTHORIZED MODIFICATIONS, PENETRATIONS, AND OTHER THREATS THAT MIGHT AFFECT MISSION OPERATIONS. THE CONTRACTOR SHALL PROVIDE THE CAPABILITY TO RESTORE THE ASSETS, AND OVERARCHING NETWORK, TO FULL MISSION CAPABILITY IN THE EVENT OF AN INTERRUPTION TO ITS AVAILABILITY.",
+  "generated_internal_id": "CONT_AWD_FA489019FA022_9700_47QTCK18D0003_4732",
+  "NAICS": {
+   "code": "541512",
+   "description": "COMPUTER SYSTEMS DESIGN SERVICES"
+  },
+  "PSC": {
+   "code": "R408",
+   "description": "SUPPORT- PROFESSIONAL: PROGRAM MANAGEMENT/SUPPORT"
+  },
+  "Contract Award Type": "DELIVERY ORDER",
+  "naics_code": "541512",
+  "psc_code": "R408",
+  "agency_slug": "department-of-defense",
+  "awarding_agency_id": 1173
+ },
+ {
+  "internal_id": 131211669,
+  "Award ID": "F0470102C0003",
+  "Recipient Name": "LOCKHEED MARTIN CORP",
+  "Start Date": "2002-08-22",
+  "End Date": "2027-03-01",
+  "Award Amount": 669281330.33,
+  "Awarding Agency": "Department of Defense",
+  "Awarding Sub Agency": "Department of the Air Force",
+  "Description": "200212!002036!5700!CZ09 !SMC/PKW LOS ANGELES AFB !F0470102C0003 !A!N! !N!P00001 !20020822!20081231!872978978!196596688!834951691!N!LOCKHEED MARTIN CORPORATION !1111 LOCKHEED MARTIN WAY !SUNNYVALE !CA!94089!77000!085!06!SUNNYVALE !SANTA CLARA !CALIFORNIA!+000004424964!N!N!000000000000!1810!SPACE VEHICLES !A1A!AIRFRAMES AND SPARES !3CEA!DEF METEOR SAT PROG !336414!E! !3! ! !H! ! !99990909!B! ! !N!Z!D!U!R!1!001!N!1G!Z!Y!Z! ! !N!C!N! ! ! !Z!Z!A!A!000!A!D!Y! ! ! !Y! ! !0001!",
+  "generated_internal_id": "CONT_AWD_F0470102C0003_9700_-NONE-_-NONE-",
+  "NAICS": {
+   "code": "336419",
+   "description": "OTHER GUIDED MISSILE AND SPACE VEHICLE PARTS AND AUXILIARY EQUIPMENT MANUFACTURING"
+  },
+  "PSC": {
+   "code": "1820",
+   "description": "SPACE VEHICLE COMPONENTS"
+  },
+  "Contract Award Type": "DEFINITIVE CONTRACT",
+  "naics_code": "336419",
+  "psc_code": "1820",
+  "agency_slug": "department-of-defense",
+  "awarding_agency_id": 1173
+ }
+]

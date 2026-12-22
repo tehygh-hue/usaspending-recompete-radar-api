@@ -1,0 +1,668 @@
+[
+ {
+  "agency_name": "400 Years of African-American History Commission",
+  "abbreviation": "AAHC",
+  "agency_slug": "400-years-of-african-american-history-commission",
+  "toptier_code": "247"
+ },
+ {
+  "agency_name": "Access Board",
+  "abbreviation": "USAB",
+  "agency_slug": "access-board",
+  "toptier_code": "310"
+ },
+ {
+  "agency_name": "Administrative Conference of the U.S.",
+  "abbreviation": "ACUS",
+  "agency_slug": "administrative-conference-of-the-us",
+  "toptier_code": "302"
+ },
+ {
+  "agency_name": "Advisory Council on Historic Preservation",
+  "abbreviation": "ACHP",
+  "agency_slug": "advisory-council-on-historic-preservation",
+  "toptier_code": "306"
+ },
+ {
+  "agency_name": "African Development Foundation",
+  "abbreviation": "USADF",
+  "agency_slug": "african-development-foundation",
+  "toptier_code": "166"
+ },
+ {
+  "agency_name": "Agency for International Development",
+  "abbreviation": "USAID",
+  "agency_slug": "agency-for-international-development",
+  "toptier_code": "072"
+ },
+ {
+  "agency_name": "American Battle Monuments Commission",
+  "abbreviation": "ABMC",
+  "agency_slug": "american-battle-monuments-commission",
+  "toptier_code": "074"
+ },
+ {
+  "agency_name": "Appalachian Regional Commission",
+  "abbreviation": "ARC",
+  "agency_slug": "appalachian-regional-commission",
+  "toptier_code": "309"
+ },
+ {
+  "agency_name": "Armed Forces Retirement Home",
+  "abbreviation": "AFRH",
+  "agency_slug": "armed-forces-retirement-home",
+  "toptier_code": "084"
+ },
+ {
+  "agency_name": "Barry Goldwater Scholarship and Excellence In Education Foundation",
+  "abbreviation": "GOLDWATER",
+  "agency_slug": "barry-goldwater-scholarship-and-excellence-in-education-foundation",
+  "toptier_code": "313"
+ },
+ {
+  "agency_name": "Commission for the Preservation of America's Heritage Abroad",
+  "abbreviation": "HERITAGEABROAD",
+  "agency_slug": "commission-for-the-preservation-of-americas-heritage-abroad",
+  "toptier_code": "321"
+ },
+ {
+  "agency_name": "Commission of Fine Arts",
+  "abbreviation": "CFA",
+  "agency_slug": "commission-of-fine-arts",
+  "toptier_code": "323"
+ },
+ {
+  "agency_name": "Commission on Civil Rights",
+  "abbreviation": "USCCR",
+  "agency_slug": "commission-on-civil-rights",
+  "toptier_code": "326"
+ },
+ {
+  "agency_name": "Committee for Purchase from People Who Are Blind or Severely Disabled",
+  "abbreviation": "ABILITYONE",
+  "agency_slug": "committee-for-purchase-from-people-who-are-blind-or-severely-disabled",
+  "toptier_code": "338"
+ },
+ {
+  "agency_name": "Commodity Futures Trading Commission",
+  "abbreviation": "CFTC",
+  "agency_slug": "commodity-futures-trading-commission",
+  "toptier_code": "339"
+ },
+ {
+  "agency_name": "Consumer Financial Protection Bureau",
+  "abbreviation": "CFPB",
+  "agency_slug": "consumer-financial-protection-bureau",
+  "toptier_code": "581"
+ },
+ {
+  "agency_name": "Consumer Product Safety Commission",
+  "abbreviation": "CPSC",
+  "agency_slug": "consumer-product-safety-commission",
+  "toptier_code": "061"
+ },
+ {
+  "agency_name": "Corporation for National and Community Service",
+  "abbreviation": "CNCS",
+  "agency_slug": "corporation-for-national-and-community-service",
+  "toptier_code": "485"
+ },
+ {
+  "agency_name": "Corps of Engineers - Civil Works",
+  "abbreviation": "USACE",
+  "agency_slug": "corps-of-engineers-civil-works",
+  "toptier_code": "096"
+ },
+ {
+  "agency_name": "Council of the Inspectors General on Integrity and Efficiency",
+  "abbreviation": "CIGIE",
+  "agency_slug": "council-of-the-inspectors-general-on-integrity-and-efficiency",
+  "toptier_code": "542"
+ },
+ {
+  "agency_name": "Court Services and Offender Supervision Agency",
+  "abbreviation": "CSOSA",
+  "agency_slug": "court-services-and-offender-supervision-agency",
+  "toptier_code": "9553"
+ },
+ {
+  "agency_name": "Defense Nuclear Facilities Safety Board",
+  "abbreviation": "DNFSB",
+  "agency_slug": "defense-nuclear-facilities-safety-board",
+  "toptier_code": "347"
+ },
+ {
+  "agency_name": "Delta Regional Authority",
+  "abbreviation": "DRA",
+  "agency_slug": "delta-regional-authority",
+  "toptier_code": "517"
+ },
+ {
+  "agency_name": "Denali Commission",
+  "abbreviation": "DENALI",
+  "agency_slug": "denali-commission",
+  "toptier_code": "513"
+ },
+ {
+  "agency_name": "Department of Agriculture",
+  "abbreviation": "USDA",
+  "agency_slug": "department-of-agriculture",
+  "toptier_code": "012"
+ },
+ {
+  "agency_name": "Department of Commerce",
+  "abbreviation": "DOC",
+  "agency_slug": "department-of-commerce",
+  "toptier_code": "013"
+ },
+ {
+  "agency_name": "Department of Defense",
+  "abbreviation": "DOD",
+  "agency_slug": "department-of-defense",
+  "toptier_code": "097"
+ },
+ {
+  "agency_name": "Department of Education",
+  "abbreviation": "ED",
+  "agency_slug": "department-of-education",
+  "toptier_code": "091"
+ },
+ {
+  "agency_name": "Department of Energy",
+  "abbreviation": "DOE",
+  "agency_slug": "department-of-energy",
+  "toptier_code": "089"
+ },
+ {
+  "agency_name": "Department of Health and Human Services",
+  "abbreviation": "HHS",
+  "agency_slug": "department-of-health-and-human-services",
+  "toptier_code": "075"
+ },
+ {
+  "agency_name": "Department of Homeland Security",
+  "abbreviation": "DHS",
+  "agency_slug": "department-of-homeland-security",
+  "toptier_code": "070"
+ },
+ {
+  "agency_name": "Department of Housing and Urban Development",
+  "abbreviation": "HUD",
+  "agency_slug": "department-of-housing-and-urban-development",
+  "toptier_code": "086"
+ },
+ {
+  "agency_name": "Department of Justice",
+  "abbreviation": "DOJ",
+  "agency_slug": "department-of-justice",
+  "toptier_code": "015"
+ },
+ {
+  "agency_name": "Department of Labor",
+  "abbreviation": "DOL",
+  "agency_slug": "department-of-labor",
+  "toptier_code": "1601"
+ },
+ {
+  "agency_name": "Department of State",
+  "abbreviation": "DOS",
+  "agency_slug": "department-of-state",
+  "toptier_code": "019"
+ },
+ {
+  "agency_name": "Department of Transportation",
+  "abbreviation": "DOT",
+  "agency_slug": "department-of-transportation",
+  "toptier_code": "069"
+ },
+ {
+  "agency_name": "Department of Veterans Affairs",
+  "abbreviation": "VA",
+  "agency_slug": "department-of-veterans-affairs",
+  "toptier_code": "036"
+ },
+ {
+  "agency_name": "Department of the Interior",
+  "abbreviation": "DOI",
+  "agency_slug": "department-of-the-interior",
+  "toptier_code": "014"
+ },
+ {
+  "agency_name": "Department of the Treasury",
+  "abbreviation": "TREAS",
+  "agency_slug": "department-of-the-treasury",
+  "toptier_code": "020"
+ },
+ {
+  "agency_name": "District of Columbia Courts",
+  "abbreviation": "DC COURTS",
+  "agency_slug": "district-of-columbia-courts",
+  "toptier_code": "349"
+ },
+ {
+  "agency_name": "Election Assistance Commission",
+  "abbreviation": "EAC",
+  "agency_slug": "election-assistance-commission",
+  "toptier_code": "525"
+ },
+ {
+  "agency_name": "Environmental Protection Agency",
+  "abbreviation": "EPA",
+  "agency_slug": "environmental-protection-agency",
+  "toptier_code": "068"
+ },
+ {
+  "agency_name": "Equal Employment Opportunity Commission",
+  "abbreviation": "EEOC",
+  "agency_slug": "equal-employment-opportunity-commission",
+  "toptier_code": "045"
+ },
+ {
+  "agency_name": "Executive Office of the President",
+  "abbreviation": "EOP",
+  "agency_slug": "executive-office-of-the-president",
+  "toptier_code": "1100"
+ },
+ {
+  "agency_name": "Export-Import Bank of the United States",
+  "abbreviation": "EXIM",
+  "agency_slug": "export-import-bank-of-the-united-states",
+  "toptier_code": "083"
+ },
+ {
+  "agency_name": "Farm Credit System Insurance Corporation",
+  "abbreviation": "FCSIC",
+  "agency_slug": "farm-credit-system-insurance-corporation",
+  "toptier_code": "7802"
+ },
+ {
+  "agency_name": "Federal Communications Commission",
+  "abbreviation": "FCC",
+  "agency_slug": "federal-communications-commission",
+  "toptier_code": "027"
+ },
+ {
+  "agency_name": "Federal Deposit Insurance Corporation",
+  "abbreviation": "FDIC",
+  "agency_slug": "federal-deposit-insurance-corporation",
+  "toptier_code": "051"
+ },
+ {
+  "agency_name": "Federal Election Commission",
+  "abbreviation": "FEC",
+  "agency_slug": "federal-election-commission",
+  "toptier_code": "360"
+ },
+ {
+  "agency_name": "Federal Financial Institutions Examination Council",
+  "abbreviation": "FFIEC",
+  "agency_slug": "federal-financial-institutions-examination-council",
+  "toptier_code": "362"
+ },
+ {
+  "agency_name": "Federal Labor Relations Authority",
+  "abbreviation": "FLRA",
+  "agency_slug": "federal-labor-relations-authority",
+  "toptier_code": "054"
+ },
+ {
+  "agency_name": "Federal Maritime Commission",
+  "abbreviation": "FMC",
+  "agency_slug": "federal-maritime-commission",
+  "toptier_code": "065"
+ },
+ {
+  "agency_name": "Federal Mediation and Conciliation Service",
+  "abbreviation": "FMCS",
+  "agency_slug": "federal-mediation-and-conciliation-service",
+  "toptier_code": "093"
+ },
+ {
+  "agency_name": "Federal Mine Safety and Health Review Commission",
+  "abbreviation": "FMSHRC",
+  "agency_slug": "federal-mine-safety-and-health-review-commission",
+  "toptier_code": "368"
+ },
+ {
+  "agency_name": "Federal Permitting Improvement Steering Council",
+  "abbreviation": "FPISC",
+  "agency_slug": "federal-permitting-improvement-steering-council",
+  "toptier_code": "473"
+ },
+ {
+  "agency_name": "Federal Trade Commission",
+  "abbreviation": "FTC",
+  "agency_slug": "federal-trade-commission",
+  "toptier_code": "029"
+ },
+ {
+  "agency_name": "General Services Administration",
+  "abbreviation": "GSA",
+  "agency_slug": "general-services-administration",
+  "toptier_code": "047"
+ },
+ {
+  "agency_name": "Government Accountability Office",
+  "abbreviation": "GAO",
+  "agency_slug": "government-accountability-office",
+  "toptier_code": "005"
+ },
+ {
+  "agency_name": "Gulf Coast Ecosystem Restoration Council",
+  "abbreviation": "GCERC",
+  "agency_slug": "gulf-coast-ecosystem-restoration-council",
+  "toptier_code": "471"
+ },
+ {
+  "agency_name": "Harry S Truman Scholarship Foundation",
+  "abbreviation": "TRUMAN",
+  "agency_slug": "harry-s-truman-scholarship-foundation",
+  "toptier_code": "372"
+ },
+ {
+  "agency_name": "Institute of Museum and Library Services",
+  "abbreviation": "IMLS",
+  "agency_slug": "institute-of-museum-and-library-services",
+  "toptier_code": "474"
+ },
+ {
+  "agency_name": "Inter-American Foundation",
+  "abbreviation": "IAF",
+  "agency_slug": "inter-american-foundation",
+  "toptier_code": "164"
+ },
+ {
+  "agency_name": "International Trade Commission",
+  "abbreviation": "USITC",
+  "agency_slug": "international-trade-commission",
+  "toptier_code": "034"
+ },
+ {
+  "agency_name": "James Madison Memorial Fellowship Foundation",
+  "abbreviation": "MADISON",
+  "agency_slug": "james-madison-memorial-fellowship-foundation",
+  "toptier_code": "381"
+ },
+ {
+  "agency_name": "Japan-United States Friendship Commission",
+  "abbreviation": "JUSFC",
+  "agency_slug": "japan-united-states-friendship-commission",
+  "toptier_code": "382"
+ },
+ {
+  "agency_name": "John F. Kennedy Center for the Performing Arts",
+  "abbreviation": "KENNEDY CENTER",
+  "agency_slug": "john-f-kennedy-center-for-the-performing-arts",
+  "toptier_code": "3301"
+ },
+ {
+  "agency_name": "Marine Mammal Commission",
+  "abbreviation": "MMC",
+  "agency_slug": "marine-mammal-commission",
+  "toptier_code": "387"
+ },
+ {
+  "agency_name": "Merit Systems Protection Board",
+  "abbreviation": "MSPB",
+  "agency_slug": "merit-systems-protection-board",
+  "toptier_code": "389"
+ },
+ {
+  "agency_name": "Millennium Challenge Corporation",
+  "abbreviation": "MCC",
+  "agency_slug": "millennium-challenge-corporation",
+  "toptier_code": "524"
+ },
+ {
+  "agency_name": "Morris K. Udall and Stewart L. Udall Foundation",
+  "abbreviation": "UDALL",
+  "agency_slug": "morris-k-udall-and-stewart-l-udall-foundation",
+  "toptier_code": "487"
+ },
+ {
+  "agency_name": "National Aeronautics and Space Administration",
+  "abbreviation": "NASA",
+  "agency_slug": "national-aeronautics-and-space-administration",
+  "toptier_code": "080"
+ },
+ {
+  "agency_name": "National Archives and Records Administration",
+  "abbreviation": "NARA",
+  "agency_slug": "national-archives-and-records-administration",
+  "toptier_code": "088"
+ },
+ {
+  "agency_name": "National Capital Planning Commission",
+  "abbreviation": "NCPC",
+  "agency_slug": "national-capital-planning-commission",
+  "toptier_code": "394"
+ },
+ {
+  "agency_name": "National Council on Disability",
+  "abbreviation": "NCD",
+  "agency_slug": "national-council-on-disability",
+  "toptier_code": "413"
+ },
+ {
+  "agency_name": "National Credit Union Administration",
+  "abbreviation": "NCUA",
+  "agency_slug": "national-credit-union-administration",
+  "toptier_code": "025"
+ },
+ {
+  "agency_name": "National Endowment for the Arts",
+  "abbreviation": "NEA",
+  "agency_slug": "national-endowment-for-the-arts",
+  "toptier_code": "417"
+ },
+ {
+  "agency_name": "National Endowment for the Humanities",
+  "abbreviation": "NEH",
+  "agency_slug": "national-endowment-for-the-humanities",
+  "toptier_code": "418"
+ },
+ {
+  "agency_name": "National Labor Relations Board",
+  "abbreviation": "NLRB",
+  "agency_slug": "national-labor-relations-board",
+  "toptier_code": "420"
+ },
+ {
+  "agency_name": "National Mediation Board",
+  "abbreviation": "NMB",
+  "agency_slug": "national-mediation-board",
+  "toptier_code": "421"
+ },
+ {
+  "agency_name": "National Science Foundation",
+  "abbreviation": "NSF",
+  "agency_slug": "national-science-foundation",
+  "toptier_code": "049"
+ },
+ {
+  "agency_name": "National Transportation Safety Board",
+  "abbreviation": "NTSB",
+  "agency_slug": "national-transportation-safety-board",
+  "toptier_code": "424"
+ },
+ {
+  "agency_name": "Northern Border Regional Commission",
+  "abbreviation": "NBRC",
+  "agency_slug": "northern-border-regional-commission",
+  "toptier_code": "573"
+ },
+ {
+  "agency_name": "Nuclear Regulatory Commission",
+  "abbreviation": "NRC",
+  "agency_slug": "nuclear-regulatory-commission",
+  "toptier_code": "031"
+ },
+ {
+  "agency_name": "Nuclear Waste Technical Review Board",
+  "abbreviation": "NWTRB",
+  "agency_slug": "nuclear-waste-technical-review-board",
+  "toptier_code": "431"
+ },
+ {
+  "agency_name": "Occupational Safety and Health Review Commission",
+  "abbreviation": "OSHRC",
+  "agency_slug": "occupational-safety-and-health-review-commission",
+  "toptier_code": "432"
+ },
+ {
+  "agency_name": "Office of Government Ethics",
+  "abbreviation": "OGE",
+  "agency_slug": "office-of-government-ethics",
+  "toptier_code": "434"
+ },
+ {
+  "agency_name": "Office of Navajo and Hopi Indian Relocation",
+  "abbreviation": "ONHIR",
+  "agency_slug": "office-of-navajo-and-hopi-indian-relocation",
+  "toptier_code": "435"
+ },
+ {
+  "agency_name": "Office of Personnel Management",
+  "abbreviation": "OPM",
+  "agency_slug": "office-of-personnel-management",
+  "toptier_code": "024"
+ },
+ {
+  "agency_name": "Office of Special Counsel",
+  "abbreviation": "OSC",
+  "agency_slug": "office-of-special-counsel",
+  "toptier_code": "062"
+ },
+ {
+  "agency_name": "Overseas Private Investment Corporation",
+  "abbreviation": "OPIC",
+  "agency_slug": "overseas-private-investment-corporation",
+  "toptier_code": "071"
+ },
+ {
+  "agency_name": "Patient-Centered Outcomes Research Trust Fund",
+  "abbreviation": "PCORTF",
+  "agency_slug": "patient-centered-outcomes-research-trust-fund",
+  "toptier_code": "579"
+ },
+ {
+  "agency_name": "Peace Corps",
+  "abbreviation": "PC",
+  "agency_slug": "peace-corps",
+  "toptier_code": "1125"
+ },
+ {
+  "agency_name": "Pension Benefit Guaranty Corporation",
+  "abbreviation": "PBGC",
+  "agency_slug": "pension-benefit-guaranty-corporation",
+  "toptier_code": "1602"
+ },
+ {
+  "agency_name": "Presidio Trust",
+  "abbreviation": "PRESIDIO",
+  "agency_slug": "presidio-trust",
+  "toptier_code": "512"
+ },
+ {
+  "agency_name": "Privacy and Civil Liberties Oversight Board",
+  "abbreviation": "PCLOB",
+  "agency_slug": "privacy-and-civil-liberties-oversight-board",
+  "toptier_code": "535"
+ },
+ {
+  "agency_name": "Public Buildings Reform Board",
+  "abbreviation": "PBRB",
+  "agency_slug": "public-buildings-reform-board",
+  "toptier_code": "290"
+ },
+ {
+  "agency_name": "Railroad Retirement Board",
+  "abbreviation": "RRB",
+  "agency_slug": "railroad-retirement-board",
+  "toptier_code": "060"
+ },
+ {
+  "agency_name": "Securities and Exchange Commission",
+  "abbreviation": "SEC",
+  "agency_slug": "securities-and-exchange-commission",
+  "toptier_code": "050"
+ },
+ {
+  "agency_name": "Selective Service System",
+  "abbreviation": "SSS",
+  "agency_slug": "selective-service-system",
+  "toptier_code": "090"
+ },
+ {
+  "agency_name": "Small Business Administration",
+  "abbreviation": "SBA",
+  "agency_slug": "small-business-administration",
+  "toptier_code": "073"
+ },
+ {
+  "agency_name": "Social Security Administration",
+  "abbreviation": "SSA",
+  "agency_slug": "social-security-administration",
+  "toptier_code": "028"
+ },
+ {
+  "agency_name": "Southeast Crescent Regional Commission",
+  "abbreviation": "SCRC",
+  "agency_slug": "southeast-crescent-regional-commission",
+  "toptier_code": "574"
+ },
+ {
+  "agency_name": "Southwest Border Regional Commission",
+  "abbreviation": "SBRC",
+  "agency_slug": "southwest-border-regional-commission",
+  "toptier_code": "569"
+ },
+ {
+  "agency_name": "Surface Transportation Board",
+  "abbreviation": "STB",
+  "agency_slug": "surface-transportation-board",
+  "toptier_code": "472"
+ },
+ {
+  "agency_name": "U.S. Agency for Global Media",
+  "abbreviation": "USAGM",
+  "agency_slug": "us-agency-for-global-media",
+  "toptier_code": "514"
+ },
+ {
+  "agency_name": "U.S. Interagency Council on Homelessness",
+  "abbreviation": "USICH",
+  "agency_slug": "us-interagency-council-on-homelessness",
+  "toptier_code": "376"
+ },
+ {
+  "agency_name": "U.S. International Development Finance Corporation",
+  "abbreviation": "DFC",
+  "agency_slug": "us-international-development-finance-corporation",
+  "toptier_code": "077"
+ },
+ {
+  "agency_name": "United States Chemical Safety Board",
+  "abbreviation": "CSB",
+  "agency_slug": "united-states-chemical-safety-board",
+  "toptier_code": "510"
+ },
+ {
+  "agency_name": "United States Court of Appeals for Veterans Claims",
+  "abbreviation": "CAVC",
+  "agency_slug": "united-states-court-of-appeals-for-veterans-claims",
+  "toptier_code": "345"
+ },
+ {
+  "agency_name": "United States Trade and Development Agency",
+  "abbreviation": "USTDA",
+  "agency_slug": "united-states-trade-and-development-agency",
+  "toptier_code": "1133"
+ },
+ {
+  "agency_name": "Vietnam Education Foundation",
+  "abbreviation": "VEF",
+  "agency_slug": "vietnam-education-foundation",
+  "toptier_code": "519"
+ }
+]
