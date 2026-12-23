@@ -11,7 +11,7 @@ English listing copy for API.market (20% fee, same-day payout, auto-generated MC
 | **Category** | Business / Data (secondary: Government, Sales Intelligence) |
 | **Tags** | usaspending, federal contracts, govcon, recompete, government contracting, procurement, incumbent, naics, psc, bid intelligence, sales leads, mcp, ai-agent |
 | **OpenAPI spec** | `docs/openapi.json` (OpenAPI 3.1, stable operationIds) |
-| **Base URL for listing** | `https://usaspending-recompete-radar-api.onrender.com` (replace with your Render URL) |
+| **Base URL for listing** | `https://usaspending-recompete-radar-api.onrender.com` |
 | **Health check** | `GET /health` |
 | **Auth** | API.market managed key (the header API.market shows in your dashboard, e.g. `Authorization: Bearer $API_MARKET_KEY`) |
 

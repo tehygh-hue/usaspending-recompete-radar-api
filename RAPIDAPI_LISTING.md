@@ -11,7 +11,7 @@ Copy-paste copy for the RapidAPI Hub listing form. Everything below is English (
 | **One-line summary** | Find US federal contracts expiring in 30–180 days — recompete_score 0–100, incumbent, agency, next action |
 | **Category** | Business → Sales Intelligence (secondary: Data, Government) |
 | **Tags / keywords** | usaspending, federal contracts, govcon, recompete, government contracting, procurement, incumbent, naics, psc, bid intelligence, sales leads, mcp |
-| **Base URL** | `https://usaspending-recompete-radar-api.onrender.com` (replace with your Render URL) |
+| **Base URL** | `https://usaspending-recompete-radar-api.onrender.com` |
 | **OpenAPI import** | Upload `docs/openapi.json` (RapidAPI → Add API → Import OpenAPI) |
 | **Auth** | API Key (RapidAPI managed: `X-RapidAPI-Key` + `X-RapidAPI-Host`) |
 | **Proxy secret** | Optional `X-RapidAPI-Proxy-Secret` (set `RAPIDAPI_PROXY_SECRET` on the server and the same value in RapidAPI's Secret Headers) |
