@@ -1,5 +1,7 @@
 # API.market Listing — USAspending Federal Contract Recompete Radar API
 
+> Status (2026-12-25): submitted to API.market — **In Review** (re-submitted 2026-12-24). Active plans: **Free trial** $0 · 50 calls / 7 days (HARD) · **Pro** $19/mo · 1,000 · **Ultra** $49/mo · 5,000. Live health: https://usaspending-recompete-radar-api.onrender.com/health · Catalog: https://tehygh-hue.github.io/b2b-api-mcp-hub/#usaspending-recompete-radar
+
 English listing copy for API.market (20% fee, same-day payout, auto-generated MCP endpoint from OpenAPI).
 
 ## Listing fields
@@ -82,7 +84,7 @@ No state is stored between calls and no login is needed.
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| **Free** | $0 / mo | 20 requests / month | Evaluation, one window slice |
+| **Free trial** | $0 | 50 calls / 7 days (HARD) | Evaluation, one window slice |
 | **Pro** | $19 / mo | 1,000 requests / month | Capture teams / SDR pipelines (iterating filters over the shared window slice is cheap) |
 | **Ultra** | $49 / mo | 5,000 requests / month | Agencies of record, bid-intelligence products, agents |
 
@@ -274,7 +276,7 @@ Every contract carries its `score_breakdown` (components + inputs + formula), so
 3. Set base URL to `https://<service>` and configure auth as API.market requires.
 4. Check that API.market auto-generated the MCP endpoint and exposes the 4 tools (`health_check`,
    `recompete_radar`, `agency_recompete_pipeline`, `incumbent_recompete_exposure`).
-5. Create the plans (Free 20/mo · Pro $19 1,000/mo · Ultra $49 5,000/mo).
+5. Create the plans (Free trial $0 · 50 calls / 7 days HARD limit · Pro $19 1,000/mo · Ultra $49 5,000/mo).
 6. Test an end-to-end call through the marketplace and through the MCP endpoint.
 
 ## Notes
