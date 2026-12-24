@@ -16,7 +16,7 @@ GovCon / B2B 영업 리드 API. 계약마다 **`recompete_score`(0~100)**, **만
 | --- | --- |
 | Base URL | https://usaspending-recompete-radar-api.onrender.com |
 | 헬스 체크 | https://usaspending-recompete-radar-api.onrender.com/health — HTTP 200 `{"status":"ok", ...}` (2026-12-25 실측) |
-| 문서 / OpenAPI | https://usaspending-recompete-radar-api.onrender.com/docs · https://usaspending-recompete-radar-api.onrender.com/openapi.json (저장소 `docs/openapi.json`과 동일) |
+| 문서 / OpenAPI | https://usaspending-recompete-radar-api.onrender.com/docs · https://usaspending-recompete-radar-api.onrender.com/openapi.json (저장소 `docs/openapi.json`이 정본 · 2026-12-25 갱신, 다음 Render 배포 후 라이브 `/openapi.json`에 반영) |
 | API.market | https://api.market/store/workflowrefugee/usaspending-recompete-radar — **In Review** (2026-12-24 재제출 · 승인 전에는 404) |
 | MCP 엔드포인트 | https://prod.api.market/api/mcp/workflowrefugee/usaspending-recompete-radar (API.market 승인 후 활성) |
 | 카탈로그(허브) | https://tehygh-hue.github.io/b2b-api-mcp-hub/#usaspending-recompete-radar |
